@@ -96,11 +96,31 @@ The `RegionalManager` role filters `DimLocation`, `DimLearner` and `Security` by
 
 ## Key findings
 
-*Replace this section with the numbers from your own dashboard.*
+## Key findings
 
-- Where the three KPIs stand against target
-- Which region and course are driving the changes
-- The effect of a 10% improvement in the weakest KPI
+*Based on all closed batches (2024 to November 2026). Contributions compare the last 12 months with the 12 months before.*
+
+**1. All three KPIs are below target**
+
+| KPI | Actual | Target | Gap |
+|---|---|---|---|
+| Completion Rate | 72.0% | 75.0% | 3.0 points below |
+| Avg Assessment Score | 64.7% | 68.0% | 3.3 points below |
+| Drop-off Rate | 16.1% | 12.0% | 4.1 points above (worse) |
+
+Completion has trended down since mid-2025 and drop-off has trended up. Drop-off is the weakest KPI, with the largest gap relative to its target.
+
+**2. What is driving the change**
+
+- **Region:** North is the main driver. It adds about 1.9 points to the rise in drop-off and takes about 2.0 points off completion. South and West slightly offset the change.
+- **Course (change):** Data Analytics and UI/UX Design add the most to the rise in drop-off. Spoken English takes the most off completion (about 1.2 points).
+- **Course (level):** Cloud Fundamentals has the highest drop-off rate (about 21%), but it did not get worse over the last year. It is consistently weak rather than newly weak.
+
+**3. Effect of a 10% improvement in the weakest KPI**
+
+A 10% relative cut in drop-off (the weakest KPI) takes it from 16.1% to about 14.5%, which keeps roughly **273 more learners** enrolled. It would still be above the 12% target, so the improvement helps but does not close the gap alone.
+
+**Suggested actions:** review North's recent batches learner by learner, check early-week support for Cloud Fundamentals and Data Analytics, and require attendance to be marked, because about 3% of sessions have no status.
 
 ## Tools
 
