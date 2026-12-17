@@ -22,6 +22,7 @@ Managers received five different reports with different numbers. This dashboard 
 | `academy_dashboard_kit/powerbi/theme.json` | Colour theme |
 | `academy_dashboard_kit/data/` | Practice data (CSV) and `control_totals.csv` |
 | `Speed test/` | Page images, reconciliation, speed test and security tests |
+| `security_tests/` | Row-level security tests: View as each regional manager |
 
 ## Data and cleaning (Power Query)
 
