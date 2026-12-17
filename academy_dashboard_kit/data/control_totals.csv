@@ -1,0 +1,15 @@
+Check,Value
+Raw enrolment rows,18449.0
+Duplicate enrolments,449.0
+Unique enrolments,18000.0
+Closed enrolments,16949.0
+Completed,12196.0
+Dropped (closed),2726.0
+Attendance rows,253817.0
+Attendance missing,7551.0
+Assignment rows,79203.0
+Assessment rows,47349.0
+Fact rows expected,398369.0
+Completion Rate,0.71957
+Drop-off Rate,0.160835
+Avg Assessment Score,0.646972

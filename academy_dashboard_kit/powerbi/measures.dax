@@ -1,0 +1,142 @@
+// Add each with New measure. Keep this order (later ones use earlier ones).
+// What-if first: Modeling > New parameter > Numeric range, name Improvement, 0 to 0.20, step 0.01, default 0.10.
+
+Closed Enrolments = CALCULATE(COUNTROWS(FactLearning), FactLearning[ActivityType]="Enrolment", FactLearning[ClosedFlag]=1)
+
+Completed = SUM(FactLearning[CompletedFlag])
+
+Dropped = SUM(FactLearning[DroppedFlag])
+
+Completion Rate = DIVIDE([Completed], [Closed Enrolments])
+
+Drop-off Rate = DIVIDE([Dropped], [Closed Enrolments])
+
+Avg Assessment Score = CALCULATE(AVERAGE(FactLearning[ScorePct]), FactLearning[ActivityType]="Assessment")
+
+Attendance Rate = DIVIDE(SUM(FactLearning[AttendedFlag]), COUNT(FactLearning[AttendedFlag]))
+
+Attendance Missing % = DIVIDE(SUM(FactLearning[AttendanceMissing]), CALCULATE(COUNTROWS(FactLearning), FactLearning[ActivityType]="Attendance"))
+
+As Of Date = 
+VAR LastClosed =
+    CALCULATE(MAX(FactLearning[Date]), REMOVEFILTERS(),
+        FactLearning[ActivityType]="Enrolment", FactLearning[ClosedFlag]=1)
+RETURN EOMONTH(MIN(MAX(DimDate[Date]), LastClosed), 0)
+
+Completion Month = 
+VAR A = [As Of Date]
+RETURN CALCULATE([Completion Rate], DATESBETWEEN(DimDate[Date], EOMONTH(A,-1)+1, A))
+
+Completion MoM = 
+VAR A = [As Of Date]
+VAR Cur = [Completion Month]
+VAR Prev = CALCULATE([Completion Rate], DATESBETWEEN(DimDate[Date], EOMONTH(A,-2)+1, EOMONTH(A,-1)))
+RETURN IF(NOT ISBLANK(Cur) && NOT ISBLANK(Prev), Cur - Prev)
+
+Completion YoY = 
+VAR A = [As Of Date]
+VAR Cur = [Completion Month]
+VAR Prev = CALCULATE([Completion Rate], DATESBETWEEN(DimDate[Date], EOMONTH(A,-13)+1, EOMONTH(A,-12)))
+RETURN IF(NOT ISBLANK(Cur) && NOT ISBLANK(Prev), Cur - Prev)
+
+Completion R3M = 
+VAR A = [As Of Date]
+RETURN CALCULATE([Completion Rate], DATESBETWEEN(DimDate[Date], EOMONTH(A,-3)+1, A))
+
+Completion Target = CALCULATE(MAX(Targets[Target]), Targets[KPI]="Completion Rate")
+
+Completion vs Target = [Completion Rate] - [Completion Target]
+
+Score Month = 
+VAR A = [As Of Date]
+RETURN CALCULATE([Avg Assessment Score], DATESBETWEEN(DimDate[Date], EOMONTH(A,-1)+1, A))
+
+Score MoM = 
+VAR A = [As Of Date]
+VAR Cur = [Score Month]
+VAR Prev = CALCULATE([Avg Assessment Score], DATESBETWEEN(DimDate[Date], EOMONTH(A,-2)+1, EOMONTH(A,-1)))
+RETURN IF(NOT ISBLANK(Cur) && NOT ISBLANK(Prev), Cur - Prev)
+
+Score YoY = 
+VAR A = [As Of Date]
+VAR Cur = [Score Month]
+VAR Prev = CALCULATE([Avg Assessment Score], DATESBETWEEN(DimDate[Date], EOMONTH(A,-13)+1, EOMONTH(A,-12)))
+RETURN IF(NOT ISBLANK(Cur) && NOT ISBLANK(Prev), Cur - Prev)
+
+Score R3M = 
+VAR A = [As Of Date]
+RETURN CALCULATE([Avg Assessment Score], DATESBETWEEN(DimDate[Date], EOMONTH(A,-3)+1, A))
+
+Score Target = CALCULATE(MAX(Targets[Target]), Targets[KPI]="Avg Assessment Score")
+
+Score vs Target = [Avg Assessment Score] - [Score Target]
+
+Drop-off Month = 
+VAR A = [As Of Date]
+RETURN CALCULATE([Drop-off Rate], DATESBETWEEN(DimDate[Date], EOMONTH(A,-1)+1, A))
+
+Drop-off MoM = 
+VAR A = [As Of Date]
+VAR Cur = [Drop-off Month]
+VAR Prev = CALCULATE([Drop-off Rate], DATESBETWEEN(DimDate[Date], EOMONTH(A,-2)+1, EOMONTH(A,-1)))
+RETURN IF(NOT ISBLANK(Cur) && NOT ISBLANK(Prev), Cur - Prev)
+
+Drop-off YoY = 
+VAR A = [As Of Date]
+VAR Cur = [Drop-off Month]
+VAR Prev = CALCULATE([Drop-off Rate], DATESBETWEEN(DimDate[Date], EOMONTH(A,-13)+1, EOMONTH(A,-12)))
+RETURN IF(NOT ISBLANK(Cur) && NOT ISBLANK(Prev), Cur - Prev)
+
+Drop-off R3M = 
+VAR A = [As Of Date]
+RETURN CALCULATE([Drop-off Rate], DATESBETWEEN(DimDate[Date], EOMONTH(A,-3)+1, A))
+
+Drop-off Target = CALCULATE(MAX(Targets[Target]), Targets[KPI]="Drop-off Rate")
+
+Drop-off vs Target = [Drop-off Rate] - [Drop-off Target]
+
+Completion Colour = IF([Completion vs Target] >= 0, "#1B7F5B", "#C0392B")
+
+Score Colour = IF([Score vs Target] >= 0, "#1B7F5B", "#C0392B")
+
+Drop-off Colour = IF([Drop-off vs Target] <= 0, "#1B7F5B", "#C0392B")
+
+Completion YoY Contribution = 
+VAR A = [As Of Date]
+VAR CurN = CALCULATE([Completed], DATESBETWEEN(DimDate[Date], EOMONTH(A,-12)+1, A))
+VAR PrevN = CALCULATE([Completed], DATESBETWEEN(DimDate[Date], EOMONTH(A,-24)+1, EOMONTH(A,-12)))
+VAR CurD = CALCULATE([Closed Enrolments], DATESBETWEEN(DimDate[Date], EOMONTH(A,-12)+1, A),
+    ALLSELECTED(DimCourse), ALLSELECTED(DimLocation), ALLSELECTED(DimLearner))
+VAR PrevD = CALCULATE([Closed Enrolments], DATESBETWEEN(DimDate[Date], EOMONTH(A,-24)+1, EOMONTH(A,-12)),
+    ALLSELECTED(DimCourse), ALLSELECTED(DimLocation), ALLSELECTED(DimLearner))
+RETURN DIVIDE(CurN, CurD) - DIVIDE(PrevN, PrevD)
+
+Drop-off YoY Contribution = 
+VAR A = [As Of Date]
+VAR CurN = CALCULATE([Dropped], DATESBETWEEN(DimDate[Date], EOMONTH(A,-12)+1, A))
+VAR PrevN = CALCULATE([Dropped], DATESBETWEEN(DimDate[Date], EOMONTH(A,-24)+1, EOMONTH(A,-12)))
+VAR CurD = CALCULATE([Closed Enrolments], DATESBETWEEN(DimDate[Date], EOMONTH(A,-12)+1, A),
+    ALLSELECTED(DimCourse), ALLSELECTED(DimLocation), ALLSELECTED(DimLearner))
+VAR PrevD = CALCULATE([Closed Enrolments], DATESBETWEEN(DimDate[Date], EOMONTH(A,-24)+1, EOMONTH(A,-12)),
+    ALLSELECTED(DimCourse), ALLSELECTED(DimLocation), ALLSELECTED(DimLearner))
+RETURN DIVIDE(CurN, CurD) - DIVIDE(PrevN, PrevD)
+
+Weakest KPI = 
+VAR C = DIVIDE([Completion Target] - [Completion Rate], [Completion Target])
+VAR S = DIVIDE([Score Target] - [Avg Assessment Score], [Score Target])
+VAR D = DIVIDE([Drop-off Rate] - [Drop-off Target], [Drop-off Target])
+VAR W = MAX(C, MAX(S, D))
+RETURN SWITCH(TRUE(), D = W, "Drop-off Rate", C = W, "Completion Rate", "Avg Assessment Score")
+
+Weakest Actual = SWITCH([Weakest KPI], "Drop-off Rate", [Drop-off Rate], "Completion Rate", [Completion Rate], [Avg Assessment Score])
+
+Weakest Scenario = 
+VAR P = SELECTEDVALUE('Improvement'[Improvement], 0.10)
+RETURN IF([Weakest KPI] = "Drop-off Rate", [Weakest Actual] * (1 - P), MIN(1, [Weakest Actual] * (1 + P)))
+
+Extra Learners Retained = 
+VAR P = SELECTEDVALUE('Improvement'[Improvement], 0.10)
+RETURN IF([Weakest KPI] = "Drop-off Rate", ROUND([Dropped] * P, 0))
+
+Recon Fact Rows = COUNTROWS(FactLearning)
+

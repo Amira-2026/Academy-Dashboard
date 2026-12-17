@@ -1,0 +1,14 @@
+// Modeling > Manage roles > create role "RegionalManager" and add these three table filters.
+
+// Table DimLocation
+[Region] = LOOKUPVALUE(Security[Region], Security[Email], USERPRINCIPALNAME())
+
+// Table DimLearner
+[Region] = LOOKUPVALUE(Security[Region], Security[Email], USERPRINCIPALNAME())
+
+// Table Security
+[Email] = USERPRINCIPALNAME()
+
+// Test: Modeling > View as > RegionalManager + Other user = north.manager@example.com
+// After publishing: semantic model > Security > add each manager to the role.
+// Managers need the Viewer role; workspace Admin/Member/Contributor bypass RLS.
