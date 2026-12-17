@@ -112,10 +112,9 @@ Completion has trended down since mid-2025 and drop-off has trended up. Drop-off
 
 **2. What is driving the change**
 
-- **Region:** North is the main driver. It adds about 1.9 points to the rise in drop-off and takes about 2.0 points off completion. South and West slightly offset the change.
-- **Course (change):** Data Analytics and UI/UX Design add the most to the rise in drop-off. Spoken English takes the most off completion (about 1.2 points).
-- **Course (level):** Cloud Fundamentals has the highest drop-off rate (about 21%), but it did not get worse over the last year. It is consistently weak rather than newly weak.
-
+- **Region:** North is the main driver. It adds about 1.9 points to the rise in drop-off and takes about 2.0 points off completion. Central adds a little (about 0.25 points to drop-off), while South and West partly offset the rise.
+- **Course (change):** Data Analytics (about +0.5 points) and UI/UX Design (about +0.4) add the most to the rise in drop-off. Spoken English takes the most off completion (about 1.25 points), followed by Cloud Fundamentals (about 0.65).
+- **Course (level):** Cloud Fundamentals has the highest drop-off rate (21.4%) but did not make drop-off worse over the last year, so it is consistently weak rather than newly weak.
 **3. Effect of a 10% improvement in the weakest KPI**
 
 A 10% relative cut in drop-off (the weakest KPI) takes it from 16.1% to about 14.5%, which keeps roughly **273 more learners** enrolled. It would still be above the 12% target, so the improvement helps but does not close the gap alone.
