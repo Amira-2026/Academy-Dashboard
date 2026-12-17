@@ -1,6 +1,6 @@
 # Chennai Upskilling Academy: Learner Performance Dashboard
 
-A three-page Power BI dashboard on a star-schema model. It replaces five conflicting reports with one trusted view of **course completion**, **assessment scores** and **drop-off** for an online academy in Chennai.
+A Power BI dashboard on a star-schema model. It replaces five conflicting reports with one trusted view of **course completion**, **assessment scores** and **drop-off** for an online academy in Chennai.
 
 > The data in this project is **synthetic practice data** (about 398,000 rows). It was built to include the problems in the brief, so no real learner information is used.
 
