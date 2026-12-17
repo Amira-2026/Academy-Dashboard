@@ -12,7 +12,7 @@ Managers received five different reports with different numbers. This dashboard 
 
 | File | Purpose |
 |---|---|
-| `academy.pbix` | The Power BI report |
+| `project.pbix` | The Power BI report |
 | `data_model.svg` | Data model diagram (star schema) |
 | `measure_dictionary.md` | Every measure, with definition and format |
 | `insight_note.md` | Short note of findings and recommendations |
