@@ -12,16 +12,16 @@ Managers received five different reports with different numbers. This dashboard 
 
 | File | Purpose |
 |---|---|
-| `project.pbix` | The Power BI report |
+| `Project.pbix` | The Power BI report |
 | `data_model.svg` | Data model diagram (star schema) |
-| `measure_dictionary.md` | Every measure, with definition and format |
-| `insight_note.md` | Short note of findings and recommendations |
-| `powerbi/power_query.m` | Power Query cleaning code |
-| `powerbi/measures.dax` | DAX measures |
-| `powerbi/security_rls.dax` | Row-level security filters |
-| `powerbi/theme.json` | Colour theme |
-| `data/` | Practice data (CSV) and `control_totals.csv` |
-| `screenshots/` | Page images, reconciliation, speed test and security tests |
+| `academy_dashboard_kit/docs/measure_dictionary.md` | Every measure, with definition and format |
+| `academy_dashboard_kit/docs/insight_note.md` | Short note of findings and recommendations |
+| `academy_dashboard_kit/powerbi/power_query.m` | Power Query cleaning code |
+| `academy_dashboard_kit/powerbi/measures.dax` | DAX measures |
+| `academy_dashboard_kit/powerbi/security_rls.dax` | Row-level security filters |
+| `academy_dashboard_kit/powerbi/theme.json` | Colour theme |
+| `academy_dashboard_kit/data/` | Practice data (CSV) and `control_totals.csv` |
+| `Speed test/` | Page images, reconciliation, speed test and security tests |
 
 ## Data and cleaning (Power Query)
 
@@ -91,7 +91,7 @@ The `RegionalManager` role filters `DimLocation`, `DimLearner` and `Security` by
 
 1. Install [Power BI Desktop](https://www.microsoft.com/power-platform/products/power-bi/desktop) (Windows).
 2. Download or clone this repository and extract any zip files.
-3. Open `academy.pbix`. If Power BI cannot find the data, go to **Transform data**, open the `pFolder` query, and set it to the full path of your local `data` folder, ending with `\`.
+3. Open `Project.pbix`. If Power BI cannot find the data, go to **Transform data**, open the `pFolder` query, and set it to the full path of your local `data` folder, ending with `\`.
 4. Click **Refresh**.
 
 ## Key findings
